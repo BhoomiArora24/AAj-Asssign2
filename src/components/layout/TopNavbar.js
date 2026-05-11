@@ -30,10 +30,7 @@ export default function TopNavbar({ onMenuClick }) {
       </div>
 
       <div className="flex items-center gap-2">
-        <button className="relative p-2 rounded-lg hover:bg-gray-100 text-gray-500 transition-colors">
-          <Bell size={17} />
-          <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-primary-600" />
-        </button>
+        
         <div className="flex items-center gap-2 pl-2 border-l border-gray-100">
           <div className="w-7 h-7 rounded-full bg-primary-600 flex items-center justify-center">
             <span className="text-[10px] font-bold text-white">{user?.avatar}</span>
