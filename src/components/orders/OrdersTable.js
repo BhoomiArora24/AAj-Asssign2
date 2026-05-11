@@ -74,18 +74,7 @@ const OrderRow = memo(({ order, selected, onSelect, onView, sortConfig }) => {
           >
             <Eye size={14} />
           </button>
-          <button
-            className="p-1.5 rounded-md hover:bg-blue-50 text-gray-400 hover:text-blue-600 transition-colors"
-            title="View Route"
-          >
-            <Truck size={14} />
-          </button>
-          <button
-            className="p-1.5 rounded-md hover:bg-gray-100 text-gray-400 transition-colors"
-            title="More Actions"
-          >
-            <MoreHorizontal size={14} />
-          </button>
+          
         </div>
       </td>
     </tr>

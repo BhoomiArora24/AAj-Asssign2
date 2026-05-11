@@ -47,10 +47,19 @@ const ProgressBar = ({ status }) => {
 
 export default function ShipmentDrawer({ order, onClose }) {
   useEffect(() => {
-    const handleEsc = (e) => { if (e.key === 'Escape') onClose(); };
-    document.addEventListener('keydown', handleEsc);
-    return () => document.removeEventListener('keydown', handleEsc);
-  }, [onClose]);
+  const handleEsc = (e) => {
+    if (e.key === 'Escape') onClose();
+  };
+
+  document.addEventListener('keydown', handleEsc);
+  document.body.style.overflow = 'hidden';
+
+  return () => {
+    document.removeEventListener('keydown', handleEsc);
+
+    document.body.style.overflow = 'auto';
+  };
+}, [onClose]);
 
   if (!order) return null;
 
@@ -60,7 +69,7 @@ export default function ShipmentDrawer({ order, onClose }) {
   return (
     <>
       <div className="fixed inset-0 bg-black/25 backdrop-blur-sm z-50" onClick={onClose} />
-      <div className="fixed right-0 top-0 h-full w-full max-w-lg bg-white z-50 shadow-2xl flex flex-col animate-slideInRight">
+      <div className="fixed inset-y-0 right-0 w-full max-w-lg bg-white z-50 shadow-2xl flex flex-col animate-slideInRight overflow-hidden">
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100 flex-shrink-0">
           <div>
@@ -76,7 +85,7 @@ export default function ShipmentDrawer({ order, onClose }) {
         </div>
 
         {/* Scrollable body */}
-        <div className="flex-1 overflow-y-auto">
+        <div className="flex-1 overflow-y-auto min-h-0">
           {/* Alert banner */}
           {(isDelayed || isException) && (
             <div className={`mx-4 mt-4 p-3 rounded-lg flex items-start gap-2.5 ${isDelayed ? 'bg-amber-50 border border-amber-200' : 'bg-red-50 border border-red-200'}`}>
@@ -139,7 +148,7 @@ export default function ShipmentDrawer({ order, onClose }) {
           </div>
 
           {/* Timeline */}
-          <div className="p-5">
+          <div className="p-5 pb-2">
             <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-4">Shipment Timeline</h3>
             <div className="space-y-0">
               {order.timeline.map((event, idx) => {
@@ -171,18 +180,7 @@ export default function ShipmentDrawer({ order, onClose }) {
           </div>
         </div>
 
-        {/* Footer actions */}
-        <div className="p-4 border-t border-gray-100 flex gap-2 flex-shrink-0">
-          <button className="btn-secondary flex-1 justify-center">Download POD</button>
-          {isDelayed && (
-            <button className="btn-primary flex-1 justify-center">Escalate Issue</button>
-          )}
-          {!isDelayed && (
-            <button className="btn-primary flex-1 justify-center">
-              {order.status === 'Delivered' ? <><CheckCircle size={14} /> Verified</> : <><Clock size={14} /> Update Status</>}
-            </button>
-          )}
-        </div>
+        
       </div>
     </>
   );
